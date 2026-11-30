@@ -5,6 +5,8 @@
 
 📖 中文 | [English](README.md)
 
+![小册子生成](marketing/docs/readme-preview-zh.png)
+
 ## 功能
 
 - **小册子模式** — 将 PDF 页面按小册子拼版排列，用于双面打印和装订
