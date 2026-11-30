@@ -5,6 +5,8 @@
 
 📖 [中文版](README_zh.md) | English
 
+![Booklet Maker](marketing/docs/readme-preview-en.png)
+
 ## Features
 
 - **Booklet Mode** — Arrange PDF pages into booklet-imposed sheets for double-sided printing and binding

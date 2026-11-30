@@ -1,0 +1,140 @@
+/* README banner — 1400 × 700 CSS, rendered @2× to docs/readme-preview-*.png.
+   Reuses the poster identity and the same mockup renderers. */
+
+body.banner {
+  width: 1400px;
+  height: 700px;
+  background: #0a0c14;
+}
+
+.banner .hero {
+  position: absolute;
+  left: 84px;
+  top: 96px;
+  width: 500px;
+  z-index: 6;
+}
+
+.banner .brand-row { display: flex; align-items: center; }
+.banner .brand-row .app-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 12px 28px rgba(0, 0, 0, 0.6);
+}
+.banner .brand-row .app-name {
+  margin-left: 14px;
+  font-size: 23px;
+  font-weight: 700;
+  color: #fff;
+}
+.banner .brand-row .pill {
+  margin-left: 14px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  color: #b9c9ff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.banner .rule {
+  width: 52px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+  margin: 26px 0 0 2px;
+}
+
+.banner h1 {
+  margin-top: 24px;
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.26;
+  letter-spacing: 0.002em;
+  color: #fff;
+}
+
+.banner .sub {
+  margin-top: 18px;
+  font-size: 17px;
+  line-height: 1.66;
+  color: var(--ink-dim);
+  max-width: 470px;
+}
+
+.banner .feats {
+  list-style: none;
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.banner .feats li {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.banner .feats .tick {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.banner .feats .tick svg {
+  width: 10px;
+  height: 10px;
+  fill: none;
+  stroke: #9db6ff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.banner .macwin {
+  left: 636px;
+  top: 84px;
+  width: 520px;
+  height: 520px;
+  transform: scale(1.1);
+  transform-origin: top left;
+  box-shadow: 0 46px 110px rgba(0, 0, 0, 0.66), 0 0 110px rgba(79, 123, 255, 0.15),
+    0 0 0 1px rgba(255, 255, 255, 0.09);
+}
+
+.banner .phone-frame {
+  position: absolute;
+  left: 1152px;
+  top: 168px;
+  transform: scale(0.62);
+  transform-origin: top left;
+  box-shadow: 0 50px 110px rgba(0, 0, 0, 0.7), 0 0 90px rgba(79, 123, 255, 0.17),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+  z-index: 5;
+}
+
+.banner .phone-frame .ios-title { display: none; }
+
+.banner .glow {
+  position: absolute;
+  left: 700px;
+  top: 380px;
+  width: 760px;
+  height: 360px;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(79, 123, 255, 0.18), rgba(79, 123, 255, 0) 70%);
+  filter: blur(12px);
+  z-index: 1;
+}

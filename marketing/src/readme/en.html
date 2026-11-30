@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BookletMaker — README banner — en</title>
+<link rel="stylesheet" href="../shared/poster.css">
+<link rel="stylesheet" href="../shared/readme.css">
+</head>
+<body class="canvas banner en">
+<div class="bg"></div>
+<div class="glow"></div>
+
+<div class="hero">
+  <div class="brand-row">
+    <img class="app-icon" src="../assets/bookletmaker-icon.png" alt="">
+    <span class="app-name">Booklet Maker</span>
+    <span class="pill">macOS · iPhone · Vision Pro</span>
+  </div>
+  <div class="rule"></div>
+  <h1>Print-ready booklets<br>from any PDF.</h1>
+  <p class="sub">Fold, split and merge without opening a design suite. The pre-press work is done on-device — no uploads, no accounts.</p>
+  <ul class="feats">
+    <li><span class="tick"><svg viewBox="0 0 10 10"><path d="M2 5.2 L4.4 7.6 L8.4 3"/></svg></span>Booklets with fold and cut marks</li>
+    <li><span class="tick"><svg viewBox="0 0 10 10"><path d="M2 5.2 L4.4 7.6 L8.4 3"/></svg></span>Split a PDF at any page</li>
+    <li><span class="tick"><svg viewBox="0 0 10 10"><path d="M2 5.2 L4.4 7.6 L8.4 3"/></svg></span>Merge files in the order you choose</li>
+    <li><span class="tick"><svg viewBox="0 0 10 10"><path d="M2 5.2 L4.4 7.6 L8.4 3"/></svg></span>PDF Inspector for size and metadata</li>
+  </ul>
+</div>
+
+<div class="macwin" id="banner-mac"></div>
+<div class="phone-frame" id="banner-phone"></div>
+
+<script src="../shared/packs.js"></script>
+<script src="../shared/mockups.js"></script>
+<script>
+  renderBookletMaker({ lang: 'en', platform: 'mac', view: 'booklet', target: 'banner-mac' });
+  renderBookletMaker({ lang: 'en', platform: 'iphone', view: 'merge', target: 'banner-phone' });
+</script>
+</body>
+</html>

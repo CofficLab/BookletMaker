@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<title>BookletMaker — README 横幅 — zh</title>
+<link rel="stylesheet" href="../shared/poster.css">
+<link rel="stylesheet" href="../shared/readme.css">
+</head>
+<body class="canvas banner hans">
+<div class="bg"></div>
+<div class="glow"></div>
+
+<div class="hero">
+  <div class="brand-row">
+    <img class="app-icon" src="../assets/bookletmaker-icon.png" alt="">
+    <span class="app-name">小册子生成</span>
+    <span class="pill">macOS · iPhone · Vision Pro</span>
+  </div>
+  <div class="rule"></div>
+  <h1>任何 PDF，<br>都能变成可印刷的册子。</h1>
+  <p class="sub">折叠、拆分、合并，无需打开设计软件。打印前的排版全部在本机完成——不上传文件，也不需要账号。</p>
+  <ul class="feats">
+    <li><span class="tick"><svg viewBox="0 0 10 10"><path d="M2 5.2 L4.4 7.6 L8.4 3"/></svg></span>带折线与裁切标记的册子</li>
+    <li><span class="tick"><svg viewBox="0 0 10 10"><path d="M2 5.2 L4.4 7.6 L8.4 3"/></svg></span>按任意页拆分 PDF</li>
+    <li><span class="tick"><svg viewBox="0 0 10 10"><path d="M2 5.2 L4.4 7.6 L8.4 3"/></svg></span>按自选顺序合并文件</li>
+    <li><span class="tick"><svg viewBox="0 0 10 10"><path d="M2 5.2 L4.4 7.6 L8.4 3"/></svg></span>查看页尺寸与文档信息</li>
+  </ul>
+</div>
+
+<div class="macwin" id="banner-mac"></div>
+<div class="phone-frame" id="banner-phone"></div>
+
+<script src="../shared/packs.js"></script>
+<script src="../shared/mockups.js"></script>
+<script>
+  renderBookletMaker({ lang: 'hans', platform: 'mac', view: 'booklet', target: 'banner-mac' });
+  renderBookletMaker({ lang: 'hans', platform: 'iphone', view: 'merge', target: 'banner-phone' });
+</script>
+</body>
+</html>
