@@ -5,7 +5,7 @@
 
 📖 [中文版](README_zh.md) | English
 
-![Booklet Maker](marketing/docs/readme-preview-en.png)
+![Booklet Maker](marketing/docs/readme-preview-en.webp)
 
 ## Features
 
