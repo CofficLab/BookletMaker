@@ -10,10 +10,10 @@ README 顶部的横幅同样用 HTML/CSS 复刻界面，再由无头 Chrome 截�
 
 | 文件 | 用于 |
 | --- | --- |
-| `docs/readme-preview-en.png` | [README.md](../README.md) |
-| `docs/readme-preview-zh.png` | [README_zh.md](../README_zh.md) |
+| `docs/readme-preview-en.webp` | [README.md](../README.md) |
+| `docs/readme-preview-zh.webp` | [README_zh.md](../README_zh.md) |
 
-页面按 1400 × 700 的 CSS 画布排版，渲染时以 2 倍缩放输出 2800 × 1400。
+页面按 1400 × 700 的 CSS 画布排版，渲染时以 2 倍缩放截图为 2800 × 1400 的 PNG，再转码为 WebP（`cwebp -q 90`，缺失时回退 `sips`）。
 
 ```sh
 cd marketing/ReadmeImages
@@ -59,7 +59,7 @@ cd marketing/AppStoreScreenshots
 - `src/shared/poster.css` — 各语言、各平台共用的海报样式与身份色
 - `src/shared/packs.js` — 界面文案按语言存放在 `PACKS`（`en` / `hans` / `hant` / `ja` / `ko` / `de` / `fr` / `es`），含工具栏、设置项、按钮与主题名；`copy` 为每张海报的徽标、标题与副文案
 - `src/shared/mockups.js` — 界面模拟器：Mac 窗口、iPhone、visionOS 窗口，以及 `renderHeader()` / `renderBookletMaker()` 组装函数
-- `src/assets/bookletmaker-icon.png` — 应用图标（品牌行）
+- `src/assets/bookletmaker-icon.png` — 应用图标（品牌行）。矢量源为 `bookletmaker-icon.svg`，改图标后运行 `scripts/render-app-icon.sh` 重新生成 AppIcon 全尺寸、`BookletMaker.icns` 与本图（macOS 圆角版由脚本派生）
 
 新增一张海报：在各语言的 `src/<lang>/<platform>/` 下添加同名 HTML，并把文件名加进 `AppStoreScreenshots/render.sh` 的 `posters` 数组。
 

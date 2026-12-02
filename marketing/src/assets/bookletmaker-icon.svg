@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.3" r="0.95">
+      <stop offset="0" stop-color="#2E4590"/>
+      <stop offset="0.45" stop-color="#18244F"/>
+      <stop offset="1" stop-color="#070C1C"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.48">
+      <stop offset="0" stop-color="#5B85FF" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#5B85FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="topGlow" cx="0.3" cy="0" r="0.72">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="vignette" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#04060F" stop-opacity="0"/>
+      <stop offset="1" stop-color="#04060F" stop-opacity="0.42"/>
+    </linearGradient>
+
+    <linearGradient id="pageLeft" x1="512" y1="0" x2="196" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C6D1E8"/>
+      <stop offset="0.1" stop-color="#E2E9F6"/>
+      <stop offset="0.55" stop-color="#F9FAFF"/>
+      <stop offset="1" stop-color="#E4EAF5"/>
+    </linearGradient>
+    <linearGradient id="pageRight" x1="512" y1="0" x2="828" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#CFD9EC"/>
+      <stop offset="0.12" stop-color="#EBF0FA"/>
+      <stop offset="0.58" stop-color="#F8FAFF"/>
+      <stop offset="1" stop-color="#D8E0EF"/>
+    </linearGradient>
+    <linearGradient id="pageDepth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B3C0D9" stop-opacity="0"/>
+      <stop offset="1" stop-color="#A3B2CE" stop-opacity="0.38"/>
+    </linearGradient>
+    <linearGradient id="creaseShade" x1="512" y1="0" x2="420" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#101830" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#101830" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="creaseShadeRight" x1="512" y1="0" x2="604" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#101830" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#101830" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="staple" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7D8AAB"/>
+      <stop offset="0.42" stop-color="#FBFDFF"/>
+      <stop offset="1" stop-color="#93A0BE"/>
+    </linearGradient>
+
+    <filter id="groundBlur" x="-60%" y="-300%" width="220%" height="700%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+
+    <clipPath id="spread">
+      <path d="M 512 320 C 428 318 300 320 258 326 Q 226 330 222 352 L 196 716 Q 194 740 226 740 L 512 740 Z"/>
+      <path d="M 512 320 C 596 318 724 320 766 326 Q 798 330 802 352 L 828 716 Q 830 740 798 740 L 512 740 Z"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <rect width="1024" height="1024" fill="url(#glow)"/>
+  <rect width="1024" height="1024" fill="url(#topGlow)"/>
+  <rect y="620" width="1024" height="404" fill="url(#vignette)"/>
+
+  <g transform="translate(506 498) rotate(-2) scale(1.02) translate(-512 -512)">
+    <ellipse cx="516" cy="786" rx="326" ry="32" fill="#03060D" opacity="0.5" filter="url(#groundBlur)"/>
+
+    <!-- sheet stack under the spread -->
+    <g transform="translate(0 36)" fill="#8FA0C2">
+      <path d="M 512 320 C 428 318 300 320 258 326 Q 226 330 222 352 L 196 716 Q 194 740 226 740 L 512 740 Z"/>
+      <path d="M 512 320 C 596 318 724 320 766 326 Q 798 330 802 352 L 828 716 Q 830 740 798 740 L 512 740 Z"/>
+    </g>
+    <g transform="translate(0 24)" fill="#94A5C4">
+      <path d="M 512 320 C 428 318 300 320 258 326 Q 226 330 222 352 L 196 716 Q 194 740 226 740 L 512 740 Z"/>
+      <path d="M 512 320 C 596 318 724 320 766 326 Q 798 330 802 352 L 828 716 Q 830 740 798 740 L 512 740 Z"/>
+    </g>
+    <g transform="translate(0 12)" fill="#BECADF">
+      <path d="M 512 320 C 428 318 300 320 258 326 Q 226 330 222 352 L 196 716 Q 194 740 226 740 L 512 740 Z"/>
+      <path d="M 512 320 C 596 318 724 320 766 326 Q 798 330 802 352 L 828 716 Q 830 740 798 740 L 512 740 Z"/>
+    </g>
+
+    <!-- facing pages -->
+    <path d="M 512 320 C 428 318 300 320 258 326 Q 226 330 222 352 L 196 716 Q 194 740 226 740 L 512 740 Z" fill="url(#pageLeft)"/>
+    <path d="M 512 320 C 596 318 724 320 766 326 Q 798 330 802 352 L 828 716 Q 830 740 798 740 L 512 740 Z" fill="url(#pageRight)"/>
+
+    <g clip-path="url(#spread)">
+      <rect x="420" y="312" width="92" height="440" fill="url(#creaseShade)"/>
+      <rect x="512" y="312" width="92" height="440" fill="url(#creaseShadeRight)"/>
+      <rect x="196" y="628" width="632" height="112" fill="url(#pageDepth)"/>
+
+      <g stroke="#DBE2F2" stroke-width="10" stroke-linecap="round">
+        <path d="M 268 424 H 398"/>
+        <path d="M 268 466 H 356"/>
+        <path d="M 268 508 H 382"/>
+        <path d="M 756 424 H 626"/>
+        <path d="M 756 466 H 668"/>
+        <path d="M 756 508 H 642"/>
+      </g>
+
+      <rect x="196" y="312" width="632" height="430" filter="url(#grain)" opacity="0.045"/>
+    </g>
+
+    <!-- fold -->
+    <path d="M 512 322 L 512 738" stroke="#76839F" stroke-width="2.2" opacity="0.6"/>
+    <path d="M 515 326 L 515 736" stroke="#FFFFFF" stroke-width="2.5" opacity="0.9"/>
+
+    <!-- saddle stitches -->
+    <g>
+      <rect x="503" y="418" width="15" height="42" rx="7.5" fill="url(#staple)"/>
+      <rect x="503" y="418" width="15" height="42" rx="7.5" fill="none" stroke="#697697" stroke-width="1.5" opacity="0.45"/>
+      <rect x="503" y="612" width="15" height="42" rx="7.5" fill="url(#staple)"/>
+      <rect x="503" y="612" width="15" height="42" rx="7.5" fill="none" stroke="#697697" stroke-width="1.5" opacity="0.45"/>
+    </g>
+
+    <!-- page edge lights -->
+    <g fill="none" stroke="#FFFFFF" stroke-linecap="round">
+      <path d="M 508 321 C 426 319 298 321 258 327" stroke-width="3" opacity="0.85"/>
+      <path d="M 516 321 C 598 319 726 321 766 327" stroke-width="3" opacity="0.85"/>
+      <path d="M 224 356 L 199 706" stroke-width="2.5" opacity="0.4"/>
+      <path d="M 800 356 L 825 706" stroke-width="2" opacity="0.22"/>
+    </g>
+  </g>
+</svg>

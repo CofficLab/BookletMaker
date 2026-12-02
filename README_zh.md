@@ -5,7 +5,7 @@
 
 📖 中文 | [English](README.md)
 
-![小册子生成](marketing/docs/readme-preview-zh.png)
+![小册子生成](marketing/docs/readme-preview-zh.webp)
 
 ## 功能
 
