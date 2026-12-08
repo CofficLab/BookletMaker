@@ -15,23 +15,25 @@ if [[ ! -x "$CHROME" ]]; then
   exit 1
 fi
 
-PROFILE="$(mktemp -d)"
-trap 'rm -rf "$PROFILE"' EXIT
-
-posters=(01-booklet 02-split 03-merge 04-themes 05-inspector)
+posters=(01-booklet 02-split 03-merge 04-inspector)
 langs=(en hans hant ja ko de fr es)
 
+# One throwaway profile per shot: sharing a single --user-data-dir across ~100
+# headless launches intermittently hangs Chrome mid-run.
 shoot() {
   local lang="$1" platform="$2" poster="$3" width="$4" height="$5" scale="$6"
+  local profile
+  profile="$(mktemp -d)"
   mkdir -p "$platform-$lang"
   "$CHROME" \
     --headless=new --disable-gpu --hide-scrollbars \
-    --user-data-dir="$PROFILE" --no-first-run --no-default-browser-check \
+    --user-data-dir="$profile" --no-first-run --no-default-browser-check \
     --force-device-scale-factor="$scale" \
     --window-size="$width,$height" \
     --virtual-time-budget=4000 \
     --screenshot="$platform-$lang/$poster.png" \
     "file://$PWD/../src/$lang/$platform/$poster.html" >/dev/null 2>&1
+  rm -rf "$profile"
   echo "  $platform-$lang/$poster.png"
 }
 
