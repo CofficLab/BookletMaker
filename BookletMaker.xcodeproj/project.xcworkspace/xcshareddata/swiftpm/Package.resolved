@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/lumi-softworks/LumiFactory.git",
       "state" : {
-        "revision" : "accfdc90cbc79ad529be092d770190f0fbfb5785",
-        "version" : "1.7.10"
+        "revision" : "fa10717650fee6edc1944f7df27e820c0601825a",
+        "version" : "1.7.13"
       }
     },
     {
@@ -42,8 +42,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/lumi-softworks/LumiKitLLM.git",
       "state" : {
-        "revision" : "b8581523b34cb5080550787a9fc71d7fc98effae",
-        "version" : "1.2.1"
+        "revision" : "31fbecddc4cb4a526868027b0129271c10d74adc",
+        "version" : "1.4.0"
       }
     },
     {
@@ -60,8 +60,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/lumi-softworks/LumiLocalization.git",
       "state" : {
-        "revision" : "51d858eddd98e25b240685039960d8796c2aaaac",
-        "version" : "1.0.4"
+        "revision" : "4de9f5e8bec81979242d38d95fe086f83730ec7f",
+        "version" : "1.0.5"
       }
     },
     {
@@ -78,8 +78,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/lumi-softworks/LumiPluginAbout.git",
       "state" : {
-        "revision" : "7072e57b6de43b80016cde9743d946115de28dc0",
-        "version" : "3.1.2"
+        "revision" : "95ce4326076cc6e3adb2fb344ff7ac2426db2688",
+        "version" : "3.1.3"
       }
     },
     {
@@ -88,7 +88,7 @@
       "location" : "https://github.com/lumi-softworks/LumiPluginActivityBar.git",
       "state" : {
         "revision" : "7588c310c3bb139a81c184887a686f417e272bb1",
-        "version" : "1.1.3"
+        "version" : "1.1.4"
       }
     },
     {
@@ -96,8 +96,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/lumi-softworks/LumiPluginBookletMaker.git",
       "state" : {
-        "revision" : "063822982b1e0b84ada0550307e1a15675f6858d",
-        "version" : "2.6.7"
+        "revision" : "9dd3824a5f0b30eee57eb36a28b85c897178adb6",
+        "version" : "2.6.11"
       }
     },
     {
@@ -186,8 +186,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/lumi-softworks/LumiUI.git",
       "state" : {
-        "revision" : "a6189c4512cc9cd99a5f077a112302a4011bbdb6",
-        "version" : "1.19.4"
+        "revision" : "476bede5aa487408d9b31cb6b8025d13f03f0892",
+        "version" : "1.23.0"
       }
     }
   ],

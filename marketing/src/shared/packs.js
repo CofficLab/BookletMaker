@@ -1,5 +1,5 @@
 /* All copy used by the posters: real in-app UI strings from the
-   LumiPluginBookletMaker / LumiThemePack catalogs, plus the poster headlines.
+   LumiPluginBookletMaker catalogs, plus the poster headlines.
    `{n}` is replaced with the number by the renderer. */
 
 const PACKS = {
@@ -46,11 +46,6 @@ const PACKS = {
       printSides: "{n} print sides",
       filesN: "{n} files",
       splits: "{n} split points",
-      appearance: "Appearance",
-      theme: "Theme",
-      followSystem: "Follow System",
-      light: "Light",
-      dark: "Dark",
       pdfInspector: "PDF Inspector",
       onDevice: "On device",
       file: "File",
@@ -62,7 +57,6 @@ const PACKS = {
       title: "Title",
       author: "Author",
     },
-    themes: ["Lumi", "Sky", "Winter", "River", "Midnight", "VS Code Light"],
     copy: {
       booklet: {
         badge: "FOLD & STAPLE",
@@ -78,11 +72,6 @@ const PACKS = {
         badge: "MERGE IN ORDER",
         h1: "Merge in the\norder you want.",
         sub: "Drag files into place, then export one clean, combined document.",
-      },
-      themes: {
-        badge: "SIX THEMES",
-        h1: "Make the app\nfeel like yours.",
-        sub: "Frosty winter, deep midnight, calm river — six themes applied across the whole app.",
       },
       inspector: {
         badge: "PDF INSPECTOR",
@@ -133,11 +122,6 @@ const PACKS = {
       printSides: "{n} 个打印面",
       filesN: "{n} 个文件",
       splits: "{n} 个拆分点",
-      appearance: "外观",
-      theme: "主题",
-      followSystem: "跟随系统",
-      light: "浅色",
-      dark: "深色",
       pdfInspector: "PDF 检查器",
       onDevice: "本机处理",
       file: "文件",
@@ -149,7 +133,6 @@ const PACKS = {
       title: "标题",
       author: "作者",
     },
-    themes: ["Lumi", "天空", "霜冬", "河流", "午夜", "VS Code 浅色"],
     copy: {
       booklet: {
         badge: "折叠装订",
@@ -165,11 +148,6 @@ const PACKS = {
         badge: "按序合并",
         h1: "多个 PDF，\n按你想要的顺序合并。",
         sub: "拖动文件排好顺序，导出一份干净的合并文档。",
-      },
-      themes: {
-        badge: "六款主题",
-        h1: "让工作区，\n更像你的风格。",
-        sub: "霜冬、午夜、河流——六款主题贯穿整个应用。",
       },
       inspector: {
         badge: "PDF 检查器",
@@ -220,11 +198,6 @@ const PACKS = {
       printSides: "{n} 個列印面",
       filesN: "{n} 個檔案",
       splits: "{n} 個拆分點",
-      appearance: "外觀",
-      theme: "主題",
-      followSystem: "跟隨系統",
-      light: "淺色",
-      dark: "深色",
       pdfInspector: "PDF 檢查器",
       onDevice: "本機處理",
       file: "檔案",
@@ -236,7 +209,6 @@ const PACKS = {
       title: "標題",
       author: "作者",
     },
-    themes: ["Lumi", "天空", "霜冬", "河流", "午夜", "VS Code 淺色"],
     copy: {
       booklet: {
         badge: "摺疊裝訂",
@@ -252,11 +224,6 @@ const PACKS = {
         badge: "依序合併",
         h1: "多個 PDF，\n依你想要的順序合併。",
         sub: "拖動檔案排好順序，匯出一份乾淨的合併文件。",
-      },
-      themes: {
-        badge: "六款主題",
-        h1: "讓工作區，\n更貼近你的風格。",
-        sub: "霜冬、午夜、河流——六款主題貫穿整個應用程式。",
       },
       inspector: {
         badge: "PDF 檢查器",
@@ -307,11 +274,6 @@ const PACKS = {
       printSides: "{n} 印刷面",
       filesN: "{n} ファイル",
       splits: "分割点 {n}",
-      appearance: "外観",
-      theme: "テーマ",
-      followSystem: "システムに従う",
-      light: "ライト",
-      dark: "ダーク",
       pdfInspector: "PDF インスペクタ",
       onDevice: "端末内で処理",
       file: "ファイル",
@@ -323,7 +285,6 @@ const PACKS = {
       title: "タイトル",
       author: "作成者",
     },
-    themes: ["Lumi", "空", "冬", "川", "ミッドナイト", "VS Code Light"],
     copy: {
       booklet: {
         badge: "折って綴じる",
@@ -339,11 +300,6 @@ const PACKS = {
         badge: "順番どおりに結合",
         h1: "PDF を、\n思いどおりの順番で。",
         sub: "ファイルを並べ替えて、きれいな 1 つの文書に書き出します。",
-      },
-      themes: {
-        badge: "6 つのテーマ",
-        h1: "仕事場を、\nもっと自分らしく。",
-        sub: "冬、ミッドナイト、川——6 つのテーマがアプリ全体に。",
       },
       inspector: {
         badge: "PDF インスペクタ",
@@ -394,11 +350,6 @@ const PACKS = {
       printSides: "인쇄면 {n}",
       filesN: "파일 {n}개",
       splits: "분할점 {n}개",
-      appearance: "외관",
-      theme: "테마",
-      followSystem: "시스템 따르",
-      light: "라이트",
-      dark: "다크",
       pdfInspector: "PDF 검사기",
       onDevice: "기기 내 처리",
       file: "파일",
@@ -410,7 +361,6 @@ const PACKS = {
       title: "제목",
       author: "저자",
     },
-    themes: ["Lumi", "하늘", "겨울", "강", "자정", "VS Code Light"],
     copy: {
       booklet: {
         badge: "접고 제본",
@@ -426,11 +376,6 @@ const PACKS = {
         badge: "순서대로 병합",
         h1: "여러 PDF를\n원하는 순서로 하나로.",
         sub: "파일을 끌어 순서를 정하고, 깔끔한 문서 하나로 내보냅니다.",
-      },
-      themes: {
-        badge: "테마 6종",
-        h1: "작업 공간을,\n더 나답게.",
-        sub: "겨울, 자정, 강 — 6가지 테마가 앱 전체에 적용됩니다.",
       },
       inspector: {
         badge: "PDF 검사기",
@@ -481,11 +426,6 @@ const PACKS = {
       printSides: "{n} Druckseiten",
       filesN: "{n} Dateien",
       splits: "{n} Trennpunkte",
-      appearance: "Darstellung",
-      theme: "Theme",
-      followSystem: "System folgen",
-      light: "Hell",
-      dark: "Dunkel",
       pdfInspector: "PDF-Inspektor",
       onDevice: "Auf dem Gerät",
       file: "Datei",
@@ -497,7 +437,6 @@ const PACKS = {
       title: "Titel",
       author: "Autor",
     },
-    themes: ["Lumi", "Himmel", "Winter", "Fluss", "Mitternacht", "VS Code Light"],
     copy: {
       booklet: {
         badge: "FALZEN & HEFTEN",
@@ -513,11 +452,6 @@ const PACKS = {
         badge: "IN REIHENFOLGE FÜHREN",
         h1: "PDFs in Ihrer\nReihenfolge.",
         sub: "Dateien anordnen und ein sauberes, zusammengeführtes Dokument exportieren.",
-      },
-      themes: {
-        badge: "SECHS THEMES",
-        h1: "Sechs Themes,\nIhr Look.",
-        sub: "Frostiger Winter, tiefe Mitternacht, ruhiger Fluss — sechs Themes für die ganze App.",
       },
       inspector: {
         badge: "PDF-INSPEKTOR",
@@ -562,15 +496,12 @@ const PACKS = {
       exportPdfs: "Exporter les PDF",
       exportMerged: "Exporter le PDF fusionné",
       pages: "{n} pages",
+      pagesLabel: "Pages",
+      range: "Pages {a}–{b}",
       sheets: "{n} feuilles",
       printSides: "{n} faces imprimées",
       filesN: "{n} fichiers",
       splits: "{n} points de division",
-      appearance: "Apparence",
-      theme: "Thème",
-      followSystem: "Suivre le système",
-      light: "Clair",
-      dark: "Sombre",
       pdfInspector: "Inspecteur PDF",
       onDevice: "Sur l’appareil",
       file: "Fichier",
@@ -582,7 +513,6 @@ const PACKS = {
       title: "Titre",
       author: "Auteur",
     },
-    themes: ["Lumi", "Ciel", "Hiver", "Rivières", "Minuit", "VS Code Light"],
     copy: {
       booklet: {
         badge: "PLIAGE & RELIURE",
@@ -598,11 +528,6 @@ const PACKS = {
         badge: "FUSION ORDONNÉE",
         h1: "Fusionnez dans\nl’ordre voulu.",
         sub: "Réorganisez les fichiers, puis exportez un document unique et propre.",
-      },
-      themes: {
-        badge: "SIX THÈMES",
-        h1: "Six thèmes,\nvotre style.",
-        sub: "Hiver givré, minuit profond, rivière calme — six thèmes dans toute l’app.",
       },
       inspector: {
         badge: "INSPECTEUR PDF",
@@ -653,11 +578,6 @@ const PACKS = {
       printSides: "{n} caras impresas",
       filesN: "{n} archivos",
       splits: "{n} puntos de división",
-      appearance: "Apariencia",
-      theme: "Tema",
-      followSystem: "Seguir el sistema",
-      light: "Claro",
-      dark: "Oscuro",
       pdfInspector: "Inspector de PDF",
       onDevice: "En el dispositivo",
       file: "Archivo",
@@ -669,7 +589,6 @@ const PACKS = {
       title: "Título",
       author: "Autor",
     },
-    themes: ["Lumi", "Cielo", "Invierno", "Río", "Medianoche", "VS Code Light"],
     copy: {
       booklet: {
         badge: "PLEGAR Y GRAPAR",
@@ -685,11 +604,6 @@ const PACKS = {
         badge: "COMBINA EN ORDEN",
         h1: "Combina en el\norden que quieras.",
         sub: "Arrastra los archivos, ajusta el orden y exporta un único documento limpio.",
-      },
-      themes: {
-        badge: "SEIS TEMAS",
-        h1: "Seis temas,\ntu estilo.",
-        sub: "Invierno, medianoche, río — seis temas aplicados a toda la app.",
       },
       inspector: {
         badge: "INSPECTOR DE PDF",
