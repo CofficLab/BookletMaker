@@ -45,6 +45,15 @@ enum BookletMakerManifest {
     /// 本宿主的业务插件标识（覆盖共享包默认的 Lumi 命名空间，数据目录不换位置）。
     nonisolated static let bookletMakerPluginID = "com.coffic.bookletmaker.plugin.booklet-maker"
 
+    /// 业务插件的唯一实例。
+    ///
+    /// 宿主需要它把系统交来的 PDF（分享表单、打开方式、Dock 拖放）转给插件，
+    /// 因此不能像其余插件那样在 `makePlugins()` 里就地创建。
+    static let bookletMakerPlugin = BookletMakerPlugin(
+        id: bookletMakerPluginID,
+        policy: .required
+    )
+
     /// 共享目录主题白名单（与 ThemePackPlugin 注册同一组）。
     nonisolated static let catalogThemeIDs = [
         "lumi", "sky", "winter", "river", "midnight", "vscode-light",
@@ -121,7 +130,13 @@ enum BookletMakerManifest {
 
     private static func makeFeatures() -> HostFeatures {
         #if os(macOS)
-        HostFeatures(quitsWhenLastWindowClosed: true, skipsSharedRootViewWiring: true)
+        HostFeatures(
+            openExternalPath: { _, url in
+                Task { await bookletMakerPlugin.handleIncomingPDF(url) }
+            },
+            quitsWhenLastWindowClosed: true,
+            skipsSharedRootViewWiring: true
+        )
         #elseif os(iOS)
         HostFeatures(quitsWhenLastWindowClosed: true)
         #else
@@ -150,7 +165,7 @@ enum BookletMakerManifest {
                 )
             ),
             // BookletMaker 是此宿主的核心能力，不能被用户关闭。
-            BookletMakerPlugin(id: bookletMakerPluginID, policy: .required),
+            bookletMakerPlugin,
         ]
         #elseif os(iOS)
         // BookletMakerPlugin 与 macOS 装配同一份业务插件：桌面贡献工作台，
@@ -168,7 +183,7 @@ enum BookletMakerManifest {
                     termsOfServiceURLString: legalTermsOfService
                 )
             ),
-            BookletMakerPlugin(id: bookletMakerPluginID, policy: .required),
+            bookletMakerPlugin,
         ]
         #else
         // visionOS 没有菜单栏 / 工具栏宿主，不装配 ActivityBar / Command / About；
@@ -177,7 +192,7 @@ enum BookletMakerManifest {
             SettingGeneralPlugin(configuration: generalConfiguration),
             ThemePackPlugin(themeIDs: catalogThemeIDs),
             PluginPluginManager(),
-            BookletMakerPlugin(id: bookletMakerPluginID, policy: .required),
+            bookletMakerPlugin,
         ]
         #endif
     }
