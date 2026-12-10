@@ -7,6 +7,9 @@ struct BookletMakerIOSApp: App {
     var body: some Scene {
         WindowGroup("BookletMaker", id: "booklet-maker.main") {
             HostRootWindowView(bootstrapper: BookletMakerAssembly.bootstrapper)
+                .onOpenURL { url in
+                    Task { await BookletMakerManifest.bookletMakerPlugin.handleIncomingPDF(url) }
+                }
         }
     }
 }

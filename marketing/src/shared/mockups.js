@@ -6,7 +6,6 @@ const ICON = {
   book: '<svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v14.5H6.5A2.5 2.5 0 0 0 4 20V5.5z"/><path d="M4 20a2.5 2.5 0 0 0 2.5 2.5H20"/></svg>',
   scissors: '<svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.4"/><circle cx="6" cy="18" r="2.4"/><path d="M8.2 7.7 20 18M8.2 16.3 20 6"/></svg>',
   merge: '<svg viewBox="0 0 24 24"><path d="M5 4v5a4 4 0 0 0 4 4h10"/><path d="M16 9.5 19.5 13 16 16.5"/><path d="M5 20v-5a4 4 0 0 1 4-4"/></svg>',
-  palette: '<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.6 0 2.4-1 2.4-2.2 0-1.5-1.2-1.8-1.2-3 0-1 .8-1.8 1.9-1.8H17a4 4 0 0 0 4-4C21 6 17 3 12 3z"/><circle cx="7.5" cy="10" r="1"/><circle cx="10" cy="6.8" r="1"/><circle cx="14" cy="7" r="1"/></svg>',
   info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
   gear: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M12 2.8v2.4M12 18.8v2.4M4.4 7.6l2 1.2M17.6 15.2l2 1.2M4.4 16.4l2-1.2M17.6 8.8l2-1.2"/></svg>',
   file: '<svg viewBox="0 0 24 24"><path d="M6 2.5h8l4 4v15H6z"/><path d="M14 2.5v4h4" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="1.4"/></svg>',
@@ -15,8 +14,7 @@ const ICON = {
   back: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
 };
 
-const VIEWS = ["booklet", "split", "merge", "themes", "inspector"];
-const THEME_CLASSES = ["t-lumi", "t-sky", "t-winter", "t-river", "t-midnight", "t-vscode"];
+const VIEWS = ["booklet", "split", "merge", "inspector"];
 
 const fill = (s, n) => String(s).replace("{n}", n);
 const rng = (s, a, b) => String(s).replace("{a}", a).replace("{b}", b);
@@ -88,20 +86,6 @@ function rail(P, view) {
       ${fileCard("Chapter 02.pdf", fill(u.pages, 8))}
     </div>
     <div class="primary-btn">${u.exportMerged}</div>`;
-  } else if (view === "themes") {
-    body += `<div class="settings">
-      <div class="set-title">${u.appearance}</div>
-      <div class="set-row"><div class="set-label">${u.theme}</div>${segments([u.followSystem, u.light, u.dark], 0)}</div>
-      <div class="set-row"><div class="set-label">${u.theme}</div>
-        ${["t-lumi", "t-winter", "t-midnight"]
-          .map(
-            (cls, i) =>
-              `<div class="toggle-row" style="padding:3px 0"><span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:3px;display:inline-block" class="${cls}"></span>${P.themes[i === 0 ? 0 : i === 1 ? 2 : 4]}</span></div>`
-          )
-          .join("")}
-      </div>
-    </div>
-    <div class="primary-btn">${u.appearance}</div>`;
   } else {
     body += fileCard("Field Notes.pdf", `${fill(u.pages, 12)} · A4`);
     body += `<div class="settings">
@@ -160,16 +144,6 @@ function stage(P, view) {
         )
         .join("")}</div>
       <div class="stage-foot"><span>${fill(u.pages, 24)} · ${fill(u.filesN, 3)}</span><span>${u.mergeOrder}</span></div>`;
-  }
-  if (view === "themes") {
-    return `<div class="stage-head"><span class="stage-title">${u.theme}</span><span class="stage-tag">${u.followSystem}</span></div>
-      <div class="theme-grid">${P.themes
-        .map(
-          (name, i) =>
-            `<div class="theme-card${i === 0 ? " active" : ""}"><div class="theme-swatch ${THEME_CLASSES[i]}"><i class="sw1"></i><i class="sw2"></i><i class="sw3"></i></div><div class="theme-name">${name}</div></div>`
-        )
-        .join("")}</div>
-      <div class="stage-foot"><span>${u.appearance} · ${u.followSystem}</span><span>${u.theme}</span></div>`;
   }
   return `<div class="stage-head"><span class="stage-title">${u.pdfInspector}</span><span class="stage-tag">${u.onDevice}</span></div>
     <div class="inspector">
@@ -242,17 +216,6 @@ function ios(P, view) {
       <div class="ios-file"><span class="f-ic">${ICON.file}</span><span class="f-name">Cover.pdf</span><span class="f-pages">${fill(u.pages, 4)}</span></div>
       <div class="ios-primary">${u.exportMerged}</div>
     </div>`;
-  } else if (view === "themes") {
-    sheet = `<div class="ios-sheet">
-      <div style="display:flex;justify-content:space-between;align-items:center"><span class="sheet-title">${u.theme}</span><span class="stage-tag">${u.followSystem}</span></div>
-      <div class="ios-themes">${[0, 2, 4, 3]
-        .map(
-          (i) =>
-            `<div class="ios-theme${i === 0 ? " active" : ""}"><div class="tswatch ${THEME_CLASSES[i]}"><i class="sw1"></i><i class="sw2"></i></div><div class="tname">${P.themes[i]}</div></div>`
-        )
-        .join("")}</div>
-      <div class="ios-info-row" style="border-bottom:none"><span class="k">${u.appearance}</span><span class="v">${u.followSystem}</span></div>
-    </div>`;
   } else {
     sheet = `<div class="ios-sheet">
       <div style="display:flex;justify-content:space-between;align-items:center"><span class="sheet-title">${u.pdfInspector}</span><span class="stage-tag">${u.onDevice}</span></div>
@@ -303,7 +266,7 @@ function renderBookletMaker(cfg) {
   }
 
   const activeIndex = VIEWS.indexOf(view);
-  const abIcons = [ICON.book, ICON.scissors, ICON.merge, ICON.palette, ICON.info];
+  const abIcons = [ICON.book, ICON.scissors, ICON.merge, ICON.info];
   const actbar = `<div class="actbar">${abIcons
     .map((ic, i) => `<span class="ab-icon${i === activeIndex ? " active" : ""}">${ic}</span>`)
     .join("")}<span class="ab-spacer"></span><span class="ab-icon">${ICON.gear}</span></div>`;
