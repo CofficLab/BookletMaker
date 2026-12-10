@@ -96,8 +96,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/lumi-softworks/LumiPluginBookletMaker.git",
       "state" : {
-        "revision" : "904cd20e70f05318d07aded7ec221d3a7c0677e7",
-        "version" : "2.6.13"
+        "revision" : "881ba8201574caf7934b7a2e966157f926b3478e",
+        "version" : "2.6.14"
       }
     },
     {
