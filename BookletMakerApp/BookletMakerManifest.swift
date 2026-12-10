@@ -51,7 +51,10 @@ enum BookletMakerManifest {
     /// 因此不能像其余插件那样在 `makePlugins()` 里就地创建。
     static let bookletMakerPlugin = BookletMakerPlugin(
         id: bookletMakerPluginID,
-        policy: .required
+        policy: .required,
+        // 移动端顶栏显示产品名（中文「超级小册子」），与 Info.plist 的
+        // CFBundleDisplayName 同一份本地化；插件在其他宿主里回退到功能名。
+        appDisplayName: BookletMakerSharedText.string("BookletMaker")
     )
 
     /// 共享目录主题白名单（与 ThemePackPlugin 注册同一组）。
