@@ -13,13 +13,13 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "超级小册子"
+            "value": "BookletMaker"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "超級小冊子"
+            "value": "BookletMaker"
           }
         },
         "ca": {
@@ -223,13 +223,13 @@
         "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "超級小冊子"
+            "value": "BookletMaker"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "超級小冊子"
+            "value": "BookletMaker"
           }
         }
       }
@@ -246,223 +246,223 @@
         },
         "ca": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "BookletMaker"
           }
         },
         "cs": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "BookletMaker"
           }
         },
         "da": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "BookletMaker"
           }
         },
         "el": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "BookletMaker"
           }
         },
         "es-419": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "BookletMaker"
           }
         },
         "fi": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "BookletMaker"
           }
         },
         "fr-CA": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "BookletMaker"
           }
         },
         "he": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "BookletMaker"
           }
         },
         "hi": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "BookletMaker"
           }
         },
         "hr": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "BookletMaker"
           }
         },
         "hu": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "BookletMaker"
           }
         },
         "ms": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "BookletMaker"
           }
         },
         "nb": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "BookletMaker"
           }
         },
         "pt-PT": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "BookletMaker"
           }
         },
         "ro": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "BookletMaker"
           }
         },
         "sk": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "BookletMaker"
           }
         },
         "sv": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "BookletMaker"
           }
         },
         "uk": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "BookletMaker"
           }
         },
         "ar": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "BookletMaker"
           }
         },
         "de": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "BookletMaker"
           }
         },
         "es": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "BookletMaker"
           }
         },
         "fr": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "BookletMaker"
           }
         },
         "id": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "BookletMaker"
           }
         },
         "it": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "BookletMaker"
           }
         },
         "ja": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "BookletMaker"
           }
         },
         "ko": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "BookletMaker"
           }
         },
         "nl": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "BookletMaker"
           }
         },
         "pl": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "BookletMaker"
           }
         },
         "pt-BR": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "BookletMaker"
           }
         },
         "ru": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "BookletMaker"
           }
         },
         "th": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "BookletMaker"
           }
         },
         "tr": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "BookletMaker"
           }
         },
         "vi": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "BookletMaker"
           }
         },
         "zh-Hans": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "BookletMaker"
           }
         },
         "zh-Hant": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "BookletMaker"
           }
         },
         "zh-HK": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "BookletMaker"
           }
         },
         "zh-TW": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "BookletMaker"
           }
         }
