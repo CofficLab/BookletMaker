@@ -2,6 +2,7 @@
    Canvases (CSS px, rendered at 2×/3× by AppStoreScreenshots/render.sh):
      mac     960 × 600   → 2880 × 1800  (Mac App Store)
      iphone  645 × 1398  → 1290 × 2796  (iPhone 6.7")
+     ipad    1032 × 1376 → 2064 × 2752  (iPad 13")
      vision 1920 × 1080  → 3840 × 2160  (Apple Vision Pro) */
 
 :root {
@@ -31,6 +32,7 @@ body {
 
 body.mac { width: 960px; height: 600px; }
 body.iphone { width: 645px; height: 1398px; }
+body.ipad { width: 1032px; height: 1376px; }
 body.vision { width: 1920px; height: 1080px; }
 
 /* ===================== Background ===================== */
@@ -75,6 +77,7 @@ body.mac .header {
 }
 
 body.iphone .header { top: 50px; left: 56px; right: 48px; }
+body.ipad .header { top: 56px; left: 64px; right: 64px; }
 
 body.vision .header { top: 150px; left: 96px; width: 560px; }
 
@@ -146,6 +149,12 @@ body.mac .brand-row .pill { font-size: 10px; padding: 4px 11px; }
 
 body.iphone .header h1 { font-size: 38px; }
 body.iphone .header .sub { font-size: 16px; max-width: 520px; }
+body.ipad .header h1 { font-size: 46px; }
+body.ipad .header .sub { font-size: 18px; max-width: 660px; }
+body.ipad .brand-row .app-icon { width: 48px; height: 48px; border-radius: 11.5px; }
+body.ipad .brand-row .app-name { font-size: 24px; }
+body.ipad .brand-row .pill { font-size: 12.5px; padding: 5px 14px; }
+body.ipad .rule { width: 48px; }
 body.vision .header h1 { font-size: 54px; line-height: 1.2; }
 body.vision .header .sub { font-size: 20px; line-height: 1.6; max-width: 520px; }
 body.vision .brand-row .app-icon { width: 54px; height: 54px; border-radius: 13px; }
@@ -188,18 +197,35 @@ body.vision .rule { width: 56px; height: 5px; }
 .lights .y { background: #febc2e; }
 .lights .g { background: #28c840; }
 
-.titlebar .win-title {
+.titlebar .win-gear { margin-left: auto; opacity: 0.55; display: flex; }
+.titlebar .win-gear svg { width: 13px; height: 13px; fill: none; stroke: #fff; stroke-width: 1.7; }
+
+/* Centered tool tabs (macOS toolbar) */
+
+.titlebar .tooltabs {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 11px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.62);
-  letter-spacing: 0.02em;
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.08);
 }
 
-.titlebar .win-gear { margin-left: auto; opacity: 0.55; display: flex; }
-.titlebar .win-gear svg { width: 13px; height: 13px; fill: none; stroke: #fff; stroke-width: 1.7; }
+.titlebar .tooltabs span {
+  padding: 3px 12px;
+  border-radius: 5px;
+  font-size: 9px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+  white-space: nowrap;
+}
+
+.titlebar .tooltabs span.on {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
 
 .win-body { flex: 1; display: flex; min-height: 0; }
 
@@ -276,7 +302,8 @@ body.vision .rule { width: 56px; height: 5px; }
 }
 .tool-row .chev { margin-left: auto; opacity: 0.35; font-size: 8px; }
 
-.rail .hr { height: 1px; background: rgba(255, 255, 255, 0.07); margin: 1px 0; }
+.rail .hr,
+.vw-rail .hr { height: 1px; background: rgba(255, 255, 255, 0.07); margin: 1px 0; }
 
 .drop-card {
   border: 1px dashed rgba(255, 255, 255, 0.16);
@@ -334,7 +361,8 @@ body.vision .rule { width: 56px; height: 5px; }
 .switch.on { background: var(--accent); }
 .switch.on::after { left: auto; right: 1.5px; }
 
-.rail .primary-btn {
+.rail .primary-btn,
+.vw-rail .primary-btn {
   margin-top: auto;
   height: 26px;
   padding: 0 10px;
@@ -629,14 +657,65 @@ body.vision .rule { width: 56px; height: 5px; }
 .ios-info-row .k { color: var(--ink-muted); }
 .ios-info-row .v { color: #fff; font-weight: 600; }
 
+/* ===================== iPad ===================== */
+
+/* The iPad UI is the same single-column welcome flow sized for 1032 pt, so the
+   mockup renders the phone UI at true iPad points and scales the device down. */
+
+.tablet-area {
+  position: absolute;
+  top: 372px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  z-index: 3;
+}
+
+.tablet-scale { transform: scale(0.66); transform-origin: top center; }
+
+.tablet-frame {
+  width: 1032px;
+  height: 1376px;
+  border-radius: 64px;
+  overflow: hidden;
+  border: 14px solid #262a36;
+  background: #0c0e15;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.62), 0 0 90px rgba(79, 123, 255, 0.15);
+}
+
+/* SwiftUI caps the welcome column at 620 pt; center it on the 1032 pt canvas. */
+body.ipad .ios-body { padding: 0 206px; }
+
+body.ipad .ios-toolbar { margin: 6px -206px 0; padding: 0 24px; position: relative; }
+body.ipad .ios-toolbar .tb-title { position: absolute; left: 50%; transform: translateX(-50%); }
+
+/* On the taller iPad screen the tool sheet hugs its content, and the app's
+   privacy line sits at the bottom like it does in the real welcome view. */
+body.ipad .ios-sheet { flex: 0 0 auto; justify-content: flex-start; }
+body.ipad .ios-pages { justify-content: center; }
+body.ipad .ios-pages .ios-page { max-width: 148px; }
+
+.ipad-privacy {
+  margin-top: auto;
+  padding: 16px 0 10px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
 /* ===================== visionOS ===================== */
 
 .visionwin {
   position: absolute;
   left: 820px;
-  top: 280px;
+  top: 260px;
   width: 1000px;
-  height: 600px;
+  height: 680px;
   border-radius: 30px;
   overflow: hidden;
   background: rgba(18, 22, 36, 0.82);
@@ -746,4 +825,274 @@ body.vision .rule { width: 56px; height: 5px; }
   height: 40%;
   background: linear-gradient(180deg, rgba(10, 14, 26, 0) 0%, rgba(9, 12, 22, 0.75) 100%);
   z-index: 2;
+}
+
+/* ===================== Hero (no device) ===================== */
+
+/* First store slot: PDF → imposed sheet → folded booklet, drawn in CSS.
+   Base scene is 384 × 360 plus a steps row; each platform scales the pair. */
+
+.hero-area {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-scale {
+  width: 384px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+}
+
+body.mac .hero-area { top: 46px; left: 430px; right: 20px; }
+body.mac .hero-scale { transform: scale(1.2); }
+body.vision .hero-area { top: 168px; left: 700px; right: 40px; }
+body.vision .hero-scale { transform: scale(2); }
+body.iphone .hero-area { top: 390px; left: 0; right: 0; }
+body.iphone .hero-scale { width: 280px; transform: scale(1.9); }
+body.ipad .hero-area { top: 416px; left: 0; right: 0; }
+body.ipad .hero-scale { width: 280px; transform: scale(1.85); }
+
+/* Portrait canvases have room below the copy, so the flow runs top-down:
+   PDF, then the imposed sheet, then the folded booklet underneath. */
+body.iphone .hero-scene,
+body.ipad .hero-scene { width: 280px; height: 434px; }
+body.iphone .hs-pdf,
+body.ipad .hs-pdf { left: 8px; top: 0; }
+body.iphone .hs-sheet,
+body.ipad .hs-sheet { left: 148px; top: 104px; }
+body.iphone .hs-booklet,
+body.ipad .hs-booklet { left: 34px; top: 306px; }
+body.iphone .hs-a1,
+body.ipad .hs-a1 { left: 96px; top: 118px; transform: rotate(38deg); }
+body.iphone .hs-a2,
+body.ipad .hs-a2 { left: 112px; top: 272px; transform: rotate(155deg); }
+body.iphone .hs-glow,
+body.ipad .hs-glow { left: 0; top: 56px; width: 280px; height: 350px; }
+
+.hero-scene {
+  position: relative;
+  width: 384px;
+  height: 360px;
+}
+
+.hs-glow {
+  position: absolute;
+  left: 24px;
+  top: 34px;
+  width: 336px;
+  height: 300px;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(79, 123, 255, 0.22), rgba(79, 123, 255, 0) 70%);
+  filter: blur(6px);
+}
+
+.hs-stage { position: absolute; z-index: 1; }
+
+.hs-paper,
+.hs-sheet,
+.hs-cover {
+  background: linear-gradient(160deg, #ffffff 0%, #eef1f7 100%);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.5);
+}
+
+.hs-paper {
+  position: absolute;
+  width: 96px;
+  height: 136px;
+  border-radius: 5px;
+}
+
+.hs-p3 { transform: translate(14px, 10px); background: #d7deea; box-shadow: none; }
+.hs-p2 { transform: translate(7px, 5px); background: #e4e9f2; box-shadow: none; }
+
+.hs-p1 {
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 24px 10px 10px;
+}
+
+.hs-chip {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: rgba(79, 123, 255, 0.16);
+  border: 1px solid rgba(79, 123, 255, 0.42);
+  color: #3357c4;
+  font-size: 6.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.hs-ln { height: 4px; border-radius: 2px; background: #c3cbdb; flex-shrink: 0; }
+.hs-w1 { width: 100%; }
+.hs-w2 { width: 84%; }
+.hs-w3 { width: 66%; }
+.hs-w4 { width: 48%; }
+
+.hs-img {
+  height: 34px;
+  border-radius: 3px;
+  background: linear-gradient(140deg, #d4ddf0, #eef2f9);
+  flex-shrink: 0;
+}
+
+.hs-sheet {
+  left: 140px;
+  top: 96px;
+  width: 120px;
+  height: 170px;
+  border-radius: 5px;
+}
+
+.hs-fold {
+  position: absolute;
+  left: 59px;
+  top: 8px;
+  bottom: 8px;
+  border-left: 1.5px dashed rgba(79, 123, 255, 0.5);
+}
+
+.hs-sdot {
+  position: absolute;
+  left: 57px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 6px rgba(79, 123, 255, 0.8);
+}
+.hs-sd1 { top: 29%; }
+.hs-sd2 { top: 67%; }
+
+.hs-pane {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 66px;
+  padding: 7px 6px 6px;
+  background: #ffffff;
+  border: 1px solid #e3e7f0;
+  border-radius: 2px;
+  box-shadow: 0 2px 6px rgba(31, 42, 68, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.hs-pane-l { left: 7px; }
+.hs-pane-r { right: 7px; }
+
+.hs-num {
+  position: absolute;
+  right: 5px;
+  bottom: 4px;
+  font-size: 5.5px;
+  font-weight: 700;
+  color: #98a2b8;
+}
+
+.hs-crop {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border: 0 solid #8b93a7;
+}
+.hs-tl { left: -7px; top: -7px; border-left-width: 1.5px; border-top-width: 1.5px; }
+.hs-tr { right: -7px; top: -7px; border-right-width: 1.5px; border-top-width: 1.5px; }
+.hs-bl { left: -7px; bottom: -7px; border-left-width: 1.5px; border-bottom-width: 1.5px; }
+.hs-br { right: -7px; bottom: -7px; border-right-width: 1.5px; border-bottom-width: 1.5px; }
+
+.hs-arrow {
+  position: absolute;
+  z-index: 2;
+  width: 56px;
+  height: 24px;
+  color: var(--accent);
+  display: flex;
+  filter: drop-shadow(0 4px 10px rgba(79, 123, 255, 0.45));
+}
+.hs-arrow svg { width: 56px; height: 24px; }
+.hs-a1 { left: 92px; top: 112px; transform: rotate(42deg); }
+.hs-a2 { left: 238px; top: 230px; transform: rotate(42deg); }
+
+.hs-booklet {
+  position: absolute;
+  z-index: 1;
+  left: 292px;
+  top: 236px;
+  width: 84px;
+  height: 118px;
+  transform: rotate(-5deg);
+  filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.42));
+}
+
+.hs-edges {
+  position: absolute;
+  right: -3px;
+  top: 9%;
+  bottom: 9%;
+  width: 4px;
+  border-radius: 0 2px 2px 0;
+  background: repeating-linear-gradient(180deg, #cdd5e2 0 1px, #f4f6fb 1px 2px);
+}
+
+.hs-cover {
+  position: absolute;
+  inset: 0;
+  padding: 12px 10px 10px 14px;
+  border-radius: 4px 8px 8px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hs-spine {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  border-radius: 4px 0 0 4px;
+  background: linear-gradient(90deg, rgba(20, 26, 40, 0.3), rgba(20, 26, 40, 0.03));
+}
+
+.hs-staple {
+  position: absolute;
+  z-index: 2;
+  left: 2px;
+  width: 8px;
+  height: 1.8px;
+  border-radius: 1px;
+  background: #7f9dff;
+  box-shadow: 0 0 6px rgba(79, 123, 255, 0.85);
+}
+.hs-st1 { top: 38%; }
+.hs-st2 { top: 64%; }
+
+.hero-steps {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  white-space: nowrap;
+}
+
+.hero-steps i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
 }

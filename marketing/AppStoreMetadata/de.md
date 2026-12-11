@@ -16,7 +16,7 @@ Für die App Store Connect-Lokalisierung Deutsch (de). Zeichenlimits: Name 30, U
 
 ## Werbetext
 
-> PDF hinein, fertig ist das druckfertige Heft: Falzung, Bundsteg und Schnittmarken in einem Schritt. Teilen an jeder Seite, Zusammenführen in freier Reihenfolge. Alles läuft auf dem Gerät – nichts wird hochgeladen.
+> PDF hinein, fertig ist das druckfertige Heft: Falzung, Bundsteg und Schnittmarken. Teilen und Zusammenführen beliebig. Alles auf dem Gerät, kein Upload.
 
 ## Beschreibung
 
@@ -46,5 +46,6 @@ Deutsch nutzt das `de`-Set unter `marketing/AppStoreScreenshots/`:
 | Slot | Verzeichnis | Größe |
 | --- | --- | --- |
 | iPhone 6.7″ | `iphone-de/` | 1290 × 2796 |
+| iPad 13″ | `ipad-de/` | 2064 × 2752 |
 | Mac | `mac-de/` | 2880 × 1800 |
 | Apple Vision Pro | `vision-de/` | 3840 × 2160 |

@@ -45,6 +45,15 @@ enum BookletMakerManifest {
     /// 本宿主的业务插件标识（覆盖共享包默认的 Lumi 命名空间，数据目录不换位置）。
     nonisolated static let bookletMakerPluginID = "com.coffic.bookletmaker.plugin.booklet-maker"
 
+    /// rail 是否保留工具选择器：macOS 的工具栏标签已覆盖同一组工具。
+    private static var showsRailToolPicker: Bool {
+        #if os(macOS)
+        false
+        #else
+        true
+        #endif
+    }
+
     /// 业务插件的唯一实例。
     ///
     /// 宿主需要它把系统交来的 PDF（分享表单、打开方式、Dock 拖放）转给插件，
@@ -54,7 +63,10 @@ enum BookletMakerManifest {
         policy: .required,
         // 移动端顶栏显示产品名（中文「超级小册子」），与 Info.plist 的
         // CFBundleDisplayName 同一份本地化；插件在其他宿主里回退到功能名。
-        appDisplayName: BookletMakerSharedText.string("BookletMaker")
+        appDisplayName: BookletMakerSharedText.string("BookletMaker"),
+        // macOS 工具栏已有三个工具标签，rail 不再重复一组选择入口；
+        // visionOS 没有工具栏标签，保留 rail 里的唯一入口。
+        showsRailToolPicker: showsRailToolPicker
     )
 
     /// 共享目录主题白名单（与 ThemePackPlugin 注册同一组）。
@@ -64,7 +76,7 @@ enum BookletMakerManifest {
 
     static var manifest: HostManifest {
         let identity = HostIdentity(
-            appName: "BookletMaker",
+            appName: "Booklet Maker",
             loggerSubsystem: "com.coffic.bookletmaker.app",
             mainWindowID: "booklet-maker.main",
             settingsWindowID: settingsWindowID,
@@ -212,7 +224,7 @@ enum BookletMakerManifest {
     static let generalConfiguration = SettingGeneralConfiguration(
         pluginID: "com.coffic.shared.plugin.setting-general",
         loggerSubsystem: "com.coffic.shared.plugin.setting-general",
-        applicationName: "BookletMaker",
+        applicationName: "Booklet Maker",
         description: "Registers the General settings entry with app info and manuals.",
         openSettingsNotificationName: "lumi.openSettings",
         uninstallBranding: uninstallBranding,
@@ -231,12 +243,12 @@ enum BookletMakerManifest {
     )
 
     static let uninstallBranding = UninstallBranding(
-        applicationName: "BookletMaker",
+        applicationName: "Booklet Maker",
         willUninstallNotificationName: UninstallBranding.notificationName(forBrandIdentifier: "bookletmaker"),
-        confirmationPhrase: "删除 BookletMaker 数据",
-        applicationDataDisplayName: "BookletMaker 数据",
-        applicationDisplayName: "BookletMaker 应用",
-        whitelistDescriptionName: "BookletMaker",
+        confirmationPhrase: "删除 Booklet Maker 数据",
+        applicationDataDisplayName: "Booklet Maker 数据",
+        applicationDisplayName: "Booklet Maker 应用",
+        whitelistDescriptionName: "Booklet Maker",
         bundleIdentifierPrefix: "com.coffic.bookletmaker",
         legacyBundleIdentifier: "com.coffic.bookletmaker",
         appGroupIdentifiers: [],

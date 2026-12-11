@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # Render the App Store posters with headless Google Chrome.
 #
-#   mac     960 × 600  @3×  → 2880 × 1800   (Mac App Store)
-#   iphone  645 × 1398 @2×  → 1290 × 2796   (iPhone 6.7")
-#   vision 1920 × 1080 @2×  → 3840 × 2160   (Apple Vision Pro)
+#   mac     960 × 600   @3×  → 2880 × 1800   (Mac App Store)
+#   iphone  645 × 1398  @2×  → 1290 × 2796   (iPhone 6.7")
+#   ipad    1032 × 1376 @2×  → 2064 × 2752   (iPad 13")
+#   vision 1920 × 1080  @2×  → 3840 × 2160   (Apple Vision Pro)
 #
-# Output folders (mac-<lang>/, iphone-<lang>/, vision-<lang>/) are gitignored.
+# Output folders (mac-<lang>/, ipad-<lang>/, iphone-<lang>/, vision-<lang>/) are gitignored.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -15,7 +16,7 @@ if [[ ! -x "$CHROME" ]]; then
   exit 1
 fi
 
-posters=(01-booklet 02-split 03-merge 04-inspector)
+posters=(00-hero 01-booklet 02-split 03-merge 04-inspector)
 langs=(en hans hant ja ko de fr es)
 
 # One throwaway profile per shot: sharing a single --user-data-dir across ~100
@@ -42,6 +43,7 @@ for lang in "${langs[@]}"; do
   for poster in "${posters[@]}"; do
     shoot "$lang" mac "$poster" 960 600 3
     shoot "$lang" iphone "$poster" 645 1398 2
+    shoot "$lang" ipad "$poster" 1032 1376 2
     shoot "$lang" vision "$poster" 1920 1080 2
   done
 done

@@ -46,5 +46,6 @@ App Store Connect の日本語（ja）ローカライズ用。文字数上限：
 | スロット | ディレクトリ | サイズ |
 | --- | --- | --- |
 | iPhone 6.7″ | `iphone-ja/` | 1290 × 2796 |
+| iPad 13″ | `ipad-ja/` | 2064 × 2752 |
 | Mac | `mac-ja/` | 2880 × 1800 |
 | Apple Vision Pro | `vision-ja/` | 3840 × 2160 |

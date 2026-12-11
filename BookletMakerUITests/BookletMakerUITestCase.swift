@@ -41,12 +41,28 @@ class BookletMakerUITestCase: XCTestCase {
             NSPredicate(
                 format: "identifier == %@ OR title == %@",
                 "booklet-maker.main-AppWindow-1",
-                "BookletMaker"
+                "Booklet Maker"
             )
         ).firstMatch.waitForExistence(timeout: 5)
     }
 
     // MARK: - Settings Window
+
+    /// 点击工具栏 PDF 工具标签。
+    ///
+    /// 分段顺序与 `PDFTool.displayOrder` 一致：0 = merge，1 = split，2 = booklet。
+    /// 桌面 rail 不再重复这组工具选择入口，工具切换只能走工具栏。
+    func selectToolTab(at index: Int, file: StaticString = #filePath, line: UInt = #line) {
+        let ids = ["pdfTool.merge", "pdfTool.split", "pdfTool.booklet"]
+        let tab = app.radioButtons.matching(identifier: ids[index]).firstMatch
+        XCTAssertTrue(
+            tab.waitForExistence(timeout: 15),
+            "工具栏缺少工具标签 \(ids[index])。\(app.debugDescription)",
+            file: file,
+            line: line
+        )
+        tab.click()
+    }
 
     /// 设置窗口（`Window(id:)` 的 scene id 即窗口级 AX identifier）。
     ///

@@ -46,5 +46,6 @@
 | 槽位 | 目錄 | 尺寸 |
 | --- | --- | --- |
 | iPhone 6.7″ | `iphone-hant/` | 1290 × 2796 |
+| iPad 13″ | `ipad-hant/` | 2064 × 2752 |
 | Mac | `mac-hant/` | 2880 × 1800 |
 | Apple Vision Pro | `vision-hant/` | 3840 × 2160 |

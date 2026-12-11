@@ -16,7 +16,7 @@ Pour la localisation française (fr) d’App Store Connect. Limites : nom 30 car
 
 ## Texte promotionnel
 
-> Déposez un PDF et obtenez un livret prêt à imprimer : pliage, gouttière et repères de coupe réglés. Fractionnez à n’importe quelle page, fusionnez dans l’ordre voulu. Tout se passe sur votre appareil, rien n’est envoyé.
+> Un PDF suffit : pliage, gouttière et repères de coupe sont prêts. Fractionnez ou fusionnez librement. Tout reste sur l’appareil, rien n’est envoyé.
 
 ## Description
 
@@ -46,5 +46,6 @@ Le français utilise le jeu `fr` dans `marketing/AppStoreScreenshots/` :
 | Emplacement | Dossier | Taille |
 | --- | --- | --- |
 | iPhone 6.7″ | `iphone-fr/` | 1290 × 2796 |
+| iPad 13″ | `ipad-fr/` | 2064 × 2752 |
 | Mac | `mac-fr/` | 2880 × 1800 |
 | Apple Vision Pro | `vision-fr/` | 3840 × 2160 |

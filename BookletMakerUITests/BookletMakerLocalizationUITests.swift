@@ -22,12 +22,10 @@ final class BookletMakerLocalizationUITests: BookletMakerUITestCase {
         XCTAssertTrue(text("书本折叠").exists, "版式下拉应为中文（书本折叠）")
 
         // 切到「拆分 PDF」工具后出现拆分 UI。
-        let splitTool = app.radioButtons.matching(NSPredicate(format: "label IN %@", ["拆分 PDF", "Split PDF"])).firstMatch
-        XCTAssertTrue(splitTool.waitForExistence(timeout: 5))
-        splitTool.click()
+        selectToolTab(at: 1)
         // 首击可能被窗口激活竞态吞掉（只激活不切换工具），未出现则重试。
         if !text("页面序列").waitForExistence(timeout: 5) {
-            splitTool.click()
+            selectToolTab(at: 1)
         }
         XCTAssertTrue(text("页面序列").waitForExistence(timeout: 10), "拆分视图缺少页面序列")
         XCTAssertTrue(text("拆分结果").exists)

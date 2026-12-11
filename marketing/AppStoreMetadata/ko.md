@@ -46,5 +46,6 @@ App Store Connect 한국어(ko) 현지화용. 글자 수 제한: 이름 30자, �
 | 슬롯 | 디렉터리 | 크기 |
 | --- | --- | --- |
 | iPhone 6.7″ | `iphone-ko/` | 1290 × 2796 |
+| iPad 13″ | `ipad-ko/` | 2064 × 2752 |
 | Mac | `mac-ko/` | 2880 × 1800 |
 | Apple Vision Pro | `vision-ko/` | 3840 × 2160 |

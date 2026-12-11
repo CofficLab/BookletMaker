@@ -14,8 +14,6 @@ const ICON = {
   back: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
 };
 
-const VIEWS = ["booklet", "split", "merge", "inspector"];
-
 const fill = (s, n) => String(s).replace("{n}", n);
 const rng = (s, a, b) => String(s).replace("{a}", a).replace("{b}", b);
 
@@ -49,11 +47,14 @@ function toggle(label, isOn) {
   return `<div class="toggle-row"><span>${label}</span><span class="switch${isOn ? " on" : ""}"></span></div>`;
 }
 
-function rail(P, view) {
+function rail(P, view, showToolPicker = true) {
   const u = P.ui;
-  const active = { booklet: 0, split: 1, merge: 2 }[view];
-  let body = toolRows(P, active === undefined ? -1 : active);
-  body += `<div class="hr"></div>`;
+  const active = { merge: 0, split: 1, booklet: 2 }[view];
+  let body = "";
+  if (showToolPicker) {
+    body += toolRows(P, active === undefined ? -1 : active);
+    body += `<div class="hr"></div>`;
+  }
 
   if (view === "booklet") {
     body += fileCard("Field Notes.pdf", `${fill(u.pages, 12)} · A4`);
@@ -170,7 +171,7 @@ const STATUS = `<div class="phone-status"><span>9:41</span><span class="icons">
 </span></div>`;
 
 function iosCards(P, activeIndex) {
-  return P.ui.tools
+  return P.ui.cards
     .map(([name, desc], i) => {
       const icon = [ICON.book, ICON.scissors, ICON.merge][i];
       return `<div class="ios-card${i === activeIndex ? " active" : ""}">
@@ -186,7 +187,7 @@ function iosPage(num) {
   return `<div class="ios-page"><span class="ln s"></span><span class="ln"></span><span class="ln"></span></div>`;
 }
 
-function ios(P, view) {
+function ios(P, view, tablet = false) {
   const u = P.ui;
   const activeIndex = { booklet: 0, split: 1, merge: 2 }[view];
   let sheet = "";
@@ -227,11 +228,12 @@ function ios(P, view) {
     </div>`;
   }
 
-  return `<div class="phone-notch"></div>${STATUS}
+  return `${tablet ? "" : '<div class="phone-notch"></div>'}${STATUS}
     <div class="ios-body">
-      <div class="ios-toolbar"><span class="back">${ICON.back}</span><span class="tb-title">${u.app}</span><span style="margin-left:auto;display:flex;color:#6f7a93">${ICON.gear}</span></div>
+      <div class="ios-toolbar">${tablet ? "" : `<span class="back">${ICON.back}</span>`}<span class="tb-title">${u.app}</span><span style="margin-left:auto;display:flex;color:#6f7a93">${ICON.gear}</span></div>
       ${iosCards(P, activeIndex === undefined ? -1 : activeIndex)}
       ${sheet}
+      ${tablet ? `<div class="ipad-privacy">${u.privacy}</div>` : ""}
     </div>
     <div class="home-indicator"><span></span></div>`;
 }
@@ -259,17 +261,13 @@ function renderBookletMaker(cfg) {
   const screen = document.getElementById(cfg.target || "screen");
   if (!screen) return;
 
-  if (cfg.platform === "iphone") {
-    screen.innerHTML = ios(P, view);
-    document.body.dataset.platform = "iphone";
+  if (cfg.platform === "iphone" || cfg.platform === "ipad") {
+    screen.innerHTML = ios(P, view, cfg.platform === "ipad");
+    document.body.dataset.platform = cfg.platform;
     return;
   }
 
-  const activeIndex = VIEWS.indexOf(view);
-  const abIcons = [ICON.book, ICON.scissors, ICON.merge, ICON.info];
-  const actbar = `<div class="actbar">${abIcons
-    .map((ic, i) => `<span class="ab-icon${i === activeIndex ? " active" : ""}">${ic}</span>`)
-    .join("")}<span class="ab-spacer"></span><span class="ab-icon">${ICON.gear}</span></div>`;
+  const actbar = `<div class="actbar"><span class="ab-icon active">${ICON.book}</span><span class="ab-spacer"></span><span class="ab-icon">${ICON.gear}</span></div>`;
 
   if (cfg.platform === "vision") {
     screen.innerHTML = `<div class="vw-grab"><span class="vw-handle"></span><span class="vw-title">${P.ui.app}</span><span class="vw-gear">${ICON.gear}</span></div>
@@ -277,6 +275,76 @@ function renderBookletMaker(cfg) {
     return;
   }
 
-  screen.innerHTML = `<div class="titlebar"><span class="lights"><i class="r"></i><i class="y"></i><i class="g"></i></span><span class="win-title">${P.ui.app}</span><span class="win-gear">${ICON.gear}</span></div>
-    <div class="win-body">${actbar}<div class="rail">${rail(P, view)}</div><div class="stage">${stage(P, view)}</div></div>`;
+  const tabIndex = { merge: 0, split: 1, booklet: 2 }[view] ?? -1;
+  const toolTabs = `<div class="tooltabs">${P.ui.tools
+    .map(([name], i) => `<span class="${i === tabIndex ? "on" : ""}">${name}</span>`)
+    .join("")}</div>`;
+  screen.innerHTML = `<div class="titlebar"><span class="lights"><i class="r"></i><i class="y"></i><i class="g"></i></span>${toolTabs}<span class="win-gear">${ICON.gear}</span></div>
+    <div class="win-body">${actbar}<div class="rail">${rail(P, view, false)}</div><div class="stage">${stage(P, view)}</div></div>`;
+}
+
+/* ---------------- Hero (no device) ---------------- */
+
+/* The first store slot explains the product with the physical result instead of
+   a device photo: a PDF becomes an imposed A4 sheet, then a folded, stapled
+   booklet. All three props are drawn with CSS; copy comes from PACKS.hero. */
+
+const HERO_ARROW = '<svg viewBox="0 0 56 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h46"/><path d="M39 4.5 47 12l-8 7.5"/></svg>';
+
+function renderHero(cfg) {
+  const P = PACKS[cfg.lang] || PACKS.en;
+  const el = document.getElementById("hero-art");
+  if (!el) return;
+  const steps = P.copy.hero.steps;
+  el.innerHTML = `
+    <div class="hero-scene">
+      <span class="hs-glow"></span>
+      <div class="hs-stage hs-pdf">
+        <span class="hs-paper hs-p3"></span>
+        <span class="hs-paper hs-p2"></span>
+        <span class="hs-paper hs-p1">
+          <span class="hs-chip">PDF</span>
+          <span class="hs-ln hs-w1"></span>
+          <span class="hs-img"></span>
+          <span class="hs-ln hs-w2"></span>
+          <span class="hs-ln hs-w3"></span>
+          <span class="hs-ln hs-w2"></span>
+        </span>
+      </div>
+      <span class="hs-arrow hs-a1">${HERO_ARROW}</span>
+      <div class="hs-stage hs-sheet">
+        <i class="hs-crop hs-tl"></i><i class="hs-crop hs-tr"></i><i class="hs-crop hs-bl"></i><i class="hs-crop hs-br"></i>
+        <span class="hs-fold"></span>
+        <i class="hs-sdot hs-sd1"></i><i class="hs-sdot hs-sd2"></i>
+        <span class="hs-pane hs-pane-l">
+          <span class="hs-num">12</span>
+          <span class="hs-ln hs-w1"></span>
+          <span class="hs-ln hs-w2"></span>
+          <span class="hs-ln hs-w3"></span>
+          <span class="hs-ln hs-w2"></span>
+        </span>
+        <span class="hs-pane hs-pane-r">
+          <span class="hs-num">1</span>
+          <span class="hs-ln hs-w2"></span>
+          <span class="hs-ln hs-w1"></span>
+          <span class="hs-ln hs-w4"></span>
+          <span class="hs-ln hs-w1"></span>
+        </span>
+      </div>
+      <span class="hs-arrow hs-a2">${HERO_ARROW}</span>
+      <div class="hs-booklet">
+        <span class="hs-edges"></span>
+        <span class="hs-spine"></span>
+        <i class="hs-staple hs-st1"></i><i class="hs-staple hs-st2"></i>
+        <span class="hs-cover">
+          <span class="hs-ln hs-w1"></span>
+          <span class="hs-img"></span>
+          <span class="hs-ln hs-w2"></span>
+          <span class="hs-ln hs-w3"></span>
+        </span>
+      </div>
+    </div>
+    <div class="hero-steps">
+      <span>${steps[0]}</span><i></i><span>${steps[1]}</span><i></i><span>${steps[2]}</span>
+    </div>`;
 }
