@@ -218,18 +218,6 @@
             "state": "translated",
             "value": "Booklet Maker недоступний"
           }
-        },
-        "zh-HK": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Booklet Maker 無法使用"
-          }
-        },
-        "zh-TW": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Booklet Maker 無法使用"
-          }
         }
       }
     },
@@ -446,18 +434,6 @@
           }
         },
         "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "BookletMaker"
-          }
-        },
-        "zh-HK": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "BookletMaker"
-          }
-        },
-        "zh-TW": {
           "stringUnit": {
             "state": "translated",
             "value": "BookletMaker"
@@ -682,18 +658,6 @@
             "state": "translated",
             "value": "Налаштування"
           }
-        },
-        "zh-HK": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "設定"
-          }
-        },
-        "zh-TW": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "設定"
-          }
         }
       }
     },
@@ -914,18 +878,6 @@
             "state": "translated",
             "value": "Налаштування недоступні"
           }
-        },
-        "zh-HK": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "設定無法使用"
-          }
-        },
-        "zh-TW": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "設定無法使用"
-          }
         }
       }
     },
@@ -1145,18 +1097,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ваші документи залишаються на цьому пристрої. Нічого не завантажується."
-          }
-        },
-        "zh-HK": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "你的文件會保留在此裝置上，不會上傳任何內容。"
-          }
-        },
-        "zh-TW": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "你的文件會保留在此裝置上，不會上傳任何內容。"
           }
         }
       }

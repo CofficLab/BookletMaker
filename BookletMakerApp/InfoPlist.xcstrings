@@ -219,18 +219,6 @@
             "state": "translated",
             "value": "BookletMaker"
           }
-        },
-        "zh-HK": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "BookletMaker"
-          }
-        },
-        "zh-TW": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "BookletMaker"
-          }
         }
       }
     },
@@ -449,18 +437,6 @@
           }
         },
         "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "BookletMaker"
-          }
-        },
-        "zh-HK": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "BookletMaker"
-          }
-        },
-        "zh-TW": {
           "stringUnit": {
             "state": "translated",
             "value": "BookletMaker"

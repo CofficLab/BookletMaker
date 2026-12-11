@@ -5,9 +5,11 @@
 catalog 里。zh-HK 与 zh-Hant 是不同语言标签，Apple 不会把它们互相回退，
 所以同一份繁体文案只在 zh-HK 下有的条目，对 zh-Hant 用户会退回英文。
 
-规范：每个条目只允许 en / de / es / fr / ja / ko / zh-Hans / zh-Hant 以及
-ar / id / it / nl / pl / pt-BR / ru / th / tr / vi；有 zh-Hans 的条目必须有
-zh-Hant，且不得残留 zh-HK 或 zh-TW。
+规范：每个条目只允许工程声明的 36 个语言标签：ar / ca / cs / da / de / el /
+en / es / es-419 / fi / fr / fr-CA / he / hi / hr / hu / id / it / ja / ko /
+ms / nb / nl / pl / pt-BR / pt-PT / ro / ru / sk / sv / th / tr / uk / vi /
+zh-Hans / zh-Hant；繁体统一用 zh-Hant，有 zh-Hans 的条目必须有 zh-Hant，
+且不得残留 zh-HK 或 zh-TW。
 """
 
 import json
@@ -15,8 +17,10 @@ import pathlib
 import sys
 
 ALLOWED = {
-    "ar", "de", "en", "es", "fr", "id", "it", "ja", "ko", "nl",
-    "pl", "pt-BR", "ru", "th", "tr", "vi", "zh-Hans", "zh-Hant",
+    "ar", "ca", "cs", "da", "de", "el", "en", "es", "es-419", "fi",
+    "fr", "fr-CA", "he", "hi", "hr", "hu", "id", "it", "ja", "ko",
+    "ms", "nb", "nl", "pl", "pt-BR", "pt-PT", "ro", "ru", "sk", "sv",
+    "th", "tr", "uk", "vi", "zh-Hans", "zh-Hant",
 }
 DEFAULT_ROOT = pathlib.Path(__file__).resolve().parent.parent
 ROOT = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else DEFAULT_ROOT
