@@ -13,28 +13,22 @@ import XCTest
 /// LumiPluginBookletMaker.
 final class BookletMakerMergeUITests: BookletMakerUITestCase {
 
-    /// Switch to the Merge tool and wait for the merge workspace to appear.
+    /// Switch to the Merge tool through the toolbar tabs and wait for the
+    /// merge workspace to appear.
     ///
     /// The first click can be swallowed by the macOS window-activation race
     /// (it activates the window without delivering the click), so a missing
     /// merge view triggers one retry.
-    private func switchToMergeTool() -> XCUIElement {
-        let mergeTool = element("overview.mergeTool")
-        XCTAssertTrue(
-            mergeTool.waitForExistence(timeout: 15),
-            "合并工具入口缺失。\(app.debugDescription)"
-        )
-        mergeTool.click()
-
+    private func switchToMergeTool() {
+        selectToolTab(at: 0)
         let emptyState = element("merge.emptyState")
         if !emptyState.waitForExistence(timeout: 5) {
-            mergeTool.click()
+            selectToolTab(at: 0)
         }
         XCTAssertTrue(
             emptyState.waitForExistence(timeout: 10),
             "切换到合并工具后未出现空态视图。\(app.debugDescription)"
         )
-        return mergeTool
     }
 
     func testMergeToolStartsWithAnEmptyQueueAndBlockedExport() {

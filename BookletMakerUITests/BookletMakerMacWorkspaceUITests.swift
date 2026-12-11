@@ -19,6 +19,16 @@ final class BookletMakerMacWorkspaceUITests: BookletMakerUITestCase {
         let demo = anyText(["Built-in demo PDF", "内置演示 PDF"])
         XCTAssertTrue(demo.waitForExistence(timeout: 15), app.debugDescription)
 
+        // 桌面只用工具栏标签切换 PDF 工具：rail 顶部不再重复同一组选择器。
+        XCTAssertTrue(
+            app.radioButtons["pdfTool.merge"].waitForExistence(timeout: 5),
+            "工具栏缺少 PDF 工具标签"
+        )
+        XCTAssertFalse(
+            element("overview.mergeTool").exists,
+            "rail 不应再显示工具选择器"
+        )
+
         // 预览区四个阶段 tab 存在，逐个点击并确认进入选中态。
         let stageIDs = [
             "booklet.preview.original",
@@ -79,17 +89,13 @@ final class BookletMakerMacWorkspaceUITests: BookletMakerUITestCase {
         XCTAssertTrue(demo.waitForExistence(timeout: 15), app.debugDescription)
 
         // 切到「拆分 PDF」工具并断言拆分视图出现。
-        let splitTool = app.radioButtons.matching(
-            NSPredicate(format: "label IN %@", ["Split PDF", "拆分 PDF"])
-        ).firstMatch
-        XCTAssertTrue(splitTool.waitForExistence(timeout: 5), app.debugDescription)
-        splitTool.click()
+        selectToolTab(at: 1)
 
-        // 拆分视图应出现页面序列（不依赖单选按钮选中态，直接验证内容）。
+        // 拆分视图应出现页面序列（不依赖工具标签选中态，直接验证内容）。
         // 首击可能被窗口激活竞态吞掉（只激活不切换工具），未出现则重试。
         let pageSequence = anyText(["Page Sequence", "页面序列"])
         if !pageSequence.waitForExistence(timeout: 5) {
-            splitTool.click()
+            selectToolTab(at: 1)
         }
         XCTAssertTrue(pageSequence.waitForExistence(timeout: 10), "拆分视图缺少页面序列")
         let export = element("workspace.primaryAction")
