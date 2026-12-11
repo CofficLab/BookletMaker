@@ -16,7 +16,7 @@ if [[ ! -x "$CHROME" ]]; then
   exit 1
 fi
 
-posters=(01-booklet 02-split 03-merge 04-inspector)
+posters=(00-hero 01-booklet 02-split 03-merge 04-inspector)
 langs=(en hans hant ja ko de fr es)
 
 # One throwaway profile per shot: sharing a single --user-data-dir across ~100

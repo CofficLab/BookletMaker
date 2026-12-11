@@ -282,3 +282,69 @@ function renderBookletMaker(cfg) {
   screen.innerHTML = `<div class="titlebar"><span class="lights"><i class="r"></i><i class="y"></i><i class="g"></i></span>${toolTabs}<span class="win-gear">${ICON.gear}</span></div>
     <div class="win-body">${actbar}<div class="rail">${rail(P, view, false)}</div><div class="stage">${stage(P, view)}</div></div>`;
 }
+
+/* ---------------- Hero (no device) ---------------- */
+
+/* The first store slot explains the product with the physical result instead of
+   a device photo: a PDF becomes an imposed A4 sheet, then a folded, stapled
+   booklet. All three props are drawn with CSS; copy comes from PACKS.hero. */
+
+const HERO_ARROW = '<svg viewBox="0 0 56 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h46"/><path d="M39 4.5 47 12l-8 7.5"/></svg>';
+
+function renderHero(cfg) {
+  const P = PACKS[cfg.lang] || PACKS.en;
+  const el = document.getElementById("hero-art");
+  if (!el) return;
+  const steps = P.copy.hero.steps;
+  el.innerHTML = `
+    <div class="hero-scene">
+      <span class="hs-glow"></span>
+      <div class="hs-stage hs-pdf">
+        <span class="hs-paper hs-p3"></span>
+        <span class="hs-paper hs-p2"></span>
+        <span class="hs-paper hs-p1">
+          <span class="hs-chip">PDF</span>
+          <span class="hs-ln hs-w1"></span>
+          <span class="hs-img"></span>
+          <span class="hs-ln hs-w2"></span>
+          <span class="hs-ln hs-w3"></span>
+          <span class="hs-ln hs-w2"></span>
+        </span>
+      </div>
+      <span class="hs-arrow hs-a1">${HERO_ARROW}</span>
+      <div class="hs-stage hs-sheet">
+        <i class="hs-crop hs-tl"></i><i class="hs-crop hs-tr"></i><i class="hs-crop hs-bl"></i><i class="hs-crop hs-br"></i>
+        <span class="hs-fold"></span>
+        <i class="hs-sdot hs-sd1"></i><i class="hs-sdot hs-sd2"></i>
+        <span class="hs-pane hs-pane-l">
+          <span class="hs-num">12</span>
+          <span class="hs-ln hs-w1"></span>
+          <span class="hs-ln hs-w2"></span>
+          <span class="hs-ln hs-w3"></span>
+          <span class="hs-ln hs-w2"></span>
+        </span>
+        <span class="hs-pane hs-pane-r">
+          <span class="hs-num">1</span>
+          <span class="hs-ln hs-w2"></span>
+          <span class="hs-ln hs-w1"></span>
+          <span class="hs-ln hs-w4"></span>
+          <span class="hs-ln hs-w1"></span>
+        </span>
+      </div>
+      <span class="hs-arrow hs-a2">${HERO_ARROW}</span>
+      <div class="hs-booklet">
+        <span class="hs-edges"></span>
+        <span class="hs-spine"></span>
+        <i class="hs-staple hs-st1"></i><i class="hs-staple hs-st2"></i>
+        <span class="hs-cover">
+          <span class="hs-ln hs-w1"></span>
+          <span class="hs-img"></span>
+          <span class="hs-ln hs-w2"></span>
+          <span class="hs-ln hs-w3"></span>
+        </span>
+      </div>
+    </div>
+    <div class="hero-steps">
+      <span>${steps[0]}</span><i></i><span>${steps[1]}</span><i></i><span>${steps[2]}</span>
+    </div>`;
+}

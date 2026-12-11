@@ -62,6 +62,12 @@ const PACKS = {
       privacy: "Your documents stay on this device. Nothing is uploaded.",
     },
     copy: {
+      hero: {
+        badge: "PDF → BOOKLET",
+        h1: "Turn any PDF\ninto a booklet.",
+        sub: "Pages are imposed for double-sided printing, so you just print, fold and staple.",
+        steps: ["Print", "Fold", "Staple"],
+      },
       booklet: {
         badge: "FOLD & STAPLE",
         h1: "Print-ready\nbooklets.",
@@ -144,6 +150,12 @@ const PACKS = {
       privacy: "你的文档保留在此设备上，不会上传任何内容。",
     },
     copy: {
+      hero: {
+        badge: "PDF → 小册子",
+        h1: "任何 PDF，\n折成一本小册子。",
+        sub: "自动排好双面打印的页面顺序，打印、对折、装订一步到位。",
+        steps: ["打印", "对折", "装订"],
+      },
       booklet: {
         badge: "折叠装订",
         h1: "排好版的小册子，\n折起来就能装订。",
@@ -226,6 +238,12 @@ const PACKS = {
       privacy: "你的文件會保留在此裝置上，不會上傳任何內容。",
     },
     copy: {
+      hero: {
+        badge: "PDF → 小冊子",
+        h1: "任何 PDF，\n摺成一本小冊子。",
+        sub: "自動排好雙面列印的頁面順序，列印、對摺、裝訂一次完成。",
+        steps: ["列印", "對摺", "裝訂"],
+      },
       booklet: {
         badge: "摺疊裝訂",
         h1: "排好版的小冊子，\n摺起來就能裝訂。",
@@ -251,6 +269,12 @@ const PACKS = {
 
   ja: {
     copy: {
+      hero: {
+        badge: "PDF → 冊子",
+        h1: "PDF を、\n折って綴じる冊子に。",
+        sub: "両面印刷の面付けを自動で整え、印刷して折り、ホチキスで留めるだけ。",
+        steps: ["印刷", "折る", "綴じる"],
+      },
       booklet: {
         badge: "折って綴じる",
         h1: "折って、綴じる。\n印刷できる冊子に。",
@@ -276,6 +300,12 @@ const PACKS = {
 
   ko: {
     copy: {
+      hero: {
+        badge: "PDF → 책자",
+        h1: "PDF를\n접어서 책자로.",
+        sub: "양면 인쇄용 판면 배열을 자동으로 맞춰 주니, 인쇄하고 접어 제본하면 끝.",
+        steps: ["인쇄", "접기", "제본"],
+      },
       booklet: {
         badge: "접고 제본",
         h1: "접어서 묶으면\n바로 책자로.",
@@ -301,6 +331,12 @@ const PACKS = {
 
   de: {
     copy: {
+      hero: {
+        badge: "PDF → BROSCHÜRE",
+        h1: "Aus jedem PDF\nwird eine Broschüre.",
+        sub: "Die Seiten werden für den Duplexdruck richtig gestellt: drucken, falzen, heften.",
+        steps: ["Drucken", "Falzen", "Heften"],
+      },
       booklet: {
         badge: "FALZEN & HEFTEN",
         h1: "Falzen, heften,\nfertig.",
@@ -326,6 +362,12 @@ const PACKS = {
 
   fr: {
     copy: {
+      hero: {
+        badge: "PDF → LIVRET",
+        h1: "Tout PDF devient\nun livret plié.",
+        sub: "Les pages sont imposées pour le recto-verso : imprimez, pliez, agrafez.",
+        steps: ["Imprimer", "Plier", "Agrafer"],
+      },
       booklet: {
         badge: "PLIAGE & RELIURE",
         h1: "Pliés, agrafés,\nprêts à lire.",
@@ -351,6 +393,12 @@ const PACKS = {
 
   es: {
     copy: {
+      hero: {
+        badge: "PDF → FOLLETO",
+        h1: "Cualquier PDF,\nhecho folleto.",
+        sub: "Las páginas se imponen para doble cara: imprime, pliega y grapa.",
+        steps: ["Imprimir", "Plegar", "Grapado"],
+      },
       booklet: {
         badge: "PLEGAR Y GRAPAR",
         h1: "Plega, grapa,\nlisto.",
