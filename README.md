@@ -1,7 +1,7 @@
-# BookletMaker
+# Booklet Maker
 
-> **BookletMaker** is a cross-platform PDF booklet creation and document utility app.
-> It supports booklet imposition, PDF merging/splitting, and page inspection on macOS, iOS, and visionOS.
+> **Booklet Maker** is a cross-platform PDF booklet creation and document utility app.
+> It supports booklet imposition, PDF merging/splitting, and page inspection on macOS, iPadOS, iOS, and visionOS.
 
 📖 [中文版](README_zh.md) | English
 

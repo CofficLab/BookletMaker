@@ -41,7 +41,7 @@ class BookletMakerUITestCase: XCTestCase {
             NSPredicate(
                 format: "identifier == %@ OR title == %@",
                 "booklet-maker.main-AppWindow-1",
-                "BookletMaker"
+                "Booklet Maker"
             )
         ).firstMatch.waitForExistence(timeout: 5)
     }

@@ -1,11 +1,11 @@
-# BookletMaker
+# 超级小册子
 
-> **BookletMaker** 是一款跨平台 PDF 小册子制作与文档工具应用。
-> 支持小册子拼版、PDF 合并/拆分、页面检查等功能，覆盖 macOS、iOS 和 visionOS。
+> **超级小册子** 是一款跨平台 PDF 小册子生成与文档工具应用。
+> 支持小册子拼版、PDF 合并/拆分、页面检查等功能，覆盖 macOS、iPadOS、iOS 和 visionOS。
 
 📖 中文 | [English](README.md)
 
-![小册子生成](marketing/docs/readme-preview-zh.webp)
+![超级小册子](marketing/docs/readme-preview-zh.webp)
 
 ## 功能
 

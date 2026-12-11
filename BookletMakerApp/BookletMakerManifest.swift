@@ -76,7 +76,7 @@ enum BookletMakerManifest {
 
     static var manifest: HostManifest {
         let identity = HostIdentity(
-            appName: "BookletMaker",
+            appName: "Booklet Maker",
             loggerSubsystem: "com.coffic.bookletmaker.app",
             mainWindowID: "booklet-maker.main",
             settingsWindowID: settingsWindowID,
@@ -224,7 +224,7 @@ enum BookletMakerManifest {
     static let generalConfiguration = SettingGeneralConfiguration(
         pluginID: "com.coffic.shared.plugin.setting-general",
         loggerSubsystem: "com.coffic.shared.plugin.setting-general",
-        applicationName: "BookletMaker",
+        applicationName: "Booklet Maker",
         description: "Registers the General settings entry with app info and manuals.",
         openSettingsNotificationName: "lumi.openSettings",
         uninstallBranding: uninstallBranding,
@@ -243,12 +243,12 @@ enum BookletMakerManifest {
     )
 
     static let uninstallBranding = UninstallBranding(
-        applicationName: "BookletMaker",
+        applicationName: "Booklet Maker",
         willUninstallNotificationName: UninstallBranding.notificationName(forBrandIdentifier: "bookletmaker"),
-        confirmationPhrase: "删除 BookletMaker 数据",
-        applicationDataDisplayName: "BookletMaker 数据",
-        applicationDisplayName: "BookletMaker 应用",
-        whitelistDescriptionName: "BookletMaker",
+        confirmationPhrase: "删除 Booklet Maker 数据",
+        applicationDataDisplayName: "Booklet Maker 数据",
+        applicationDisplayName: "Booklet Maker 应用",
+        whitelistDescriptionName: "Booklet Maker",
         bundleIdentifierPrefix: "com.coffic.bookletmaker",
         legacyBundleIdentifier: "com.coffic.bookletmaker",
         appGroupIdentifiers: [],
