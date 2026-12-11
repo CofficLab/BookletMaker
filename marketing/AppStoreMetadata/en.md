@@ -16,7 +16,7 @@
 
 ## 宣传文本
 
-> Drop in a PDF and get a print-ready booklet: folds, gutter and cut marks handled. Split at any page, merge in any order. Everything runs on your device — nothing is uploaded.
+> Drop in a PDF and get a print-ready booklet: folds, gutter and cut marks handled. Split at any page, merge in any order. Runs on your device — nothing uploaded.
 
 ## 描述
 
@@ -46,5 +46,6 @@ English uses the `en` set in `marketing/AppStoreScreenshots/`:
 | Slot | Directory | Size |
 | --- | --- | --- |
 | iPhone 6.7″ | `iphone-en/` | 1290 × 2796 |
+| iPad 13″ | `ipad-en/` | 2064 × 2752 |
 | Mac | `mac-en/` | 2880 × 1800 |
 | Apple Vision Pro | `vision-en/` | 3840 × 2160 |

@@ -16,7 +16,7 @@ Para la localización en español (es) de App Store Connect. Límites: nombre 30
 
 ## Texto promocional
 
-> Suelta un PDF y obtén un folleto listo para imprimir: plegado, canal y marcas de corte resueltos. Divide en cualquier página y combina en el orden que quieras. Todo ocurre en tu dispositivo, nada se sube.
+> Suelta un PDF y obtén un folleto listo para imprimir: plegado, canal y marcas de corte resueltos. Divide, combina y exporta. Todo en tu dispositivo, sin subidas.
 
 ## Descripción
 
@@ -46,5 +46,6 @@ El español usa el conjunto `es` de `marketing/AppStoreScreenshots/`:
 | Ranura | Directorio | Tamaño |
 | --- | --- | --- |
 | iPhone 6.7″ | `iphone-es/` | 1290 × 2796 |
+| iPad 13″ | `ipad-es/` | 2064 × 2752 |
 | Mac | `mac-es/` | 2880 × 1800 |
 | Apple Vision Pro | `vision-es/` | 3840 × 2160 |
